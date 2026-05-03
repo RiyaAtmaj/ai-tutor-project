@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>🌿 Plant AI</title>
+
+  <!-- Link CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>🌿 Plant Health Analyzer</h1>
+
+    <!-- Upload Image -->
+    <input type="file" id="image" />
+
+    <!-- Sensor Inputs -->
+    <input type="text" id="moisture" placeholder="Soil Moisture %" />
+    <input type="text" id="temperature" placeholder="Temperature °C" />
+
+    <!-- Button -->
+    <button onclick="analyze()">Analyze</button>
+
+    <!-- Output -->
+    <div id="output"></div>
+
+  </div>
+
+  <!-- Script -->
+  <script>
+    async function analyze() {
+      const file = document.getElementById("image").files[0];
+      const moisture = document.getElementById("moisture").value;
+      const temperature = document.getElementById("temperature").value;
+      const outputDiv = document.getElementById("output");
+
+      // Validation
+      if (!file) {
+        outputDiv.innerText = "❌ Please upload an image";
+        outputDiv.classList.add("error");
+        return;
+      }
+
+      if (!moisture || !temperature) {
+        outputDiv.innerText = "❌ Please enter moisture and temperature";
+        outputDiv.classList.add("error");
+        return;
+      }
+
+      // Loading
+      outputDiv.innerText = "🔄 Analyzing plant...";
+      outputDiv.classList.remove("error");
+      outputDiv.classList.add("loading");
+
+      try {
+        const formData = new FormData();
+        formData.append("image", file);
+        formData.append("moisture", moisture);
+        formData.append("temperature", temperature);
+
+        const res = await fetch("/analyze", {
+          method: "POST",
+          body: formData
+        });
+
+        const data = await res.json();
+
+        if (data.error) {
+          outputDiv.innerText = "❌ " + data.error;
+          outputDiv.classList.add("error");
+          return;
+        }
+
+        // 🔥 PARSING RESPONSE
+        const text = data.reply;
+
+        const health = text.split("Health Status:")[1]?.split("Suggested Action:")[0];
+        const action = text.split("Suggested Action:")[1]?.split("Similar Case:")[0];
+        const caseStudy = text.split("Similar Case:")[1];
+
+        // 🎨 UI Output
+        outputDiv.innerHTML = `
+          <div>
+            <h3>🌿 Health Status</h3>
+            <p>${health || "N/A"}</p>
+          </div>
+
+          <div>
+            <h3>🧪 Suggested Action</h3>
+            <p>${action || "N/A"}</p>
+          </div>
+
+          <div>
+            <h3>🔁 Similar Case</h3>
+            <p>${caseStudy || "N/A"}</p>
+          </div>
+        `;
+
+        outputDiv.classList.remove("error", "loading");
+
+      } catch (err) {
+        outputDiv.innerText = "❌ Failed to analyze";
+        outputDiv.classList.add("error");
+        console.error(err);
+      }
+    }
+  </script>
+
+</body>
+</html>

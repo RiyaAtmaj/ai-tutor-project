@@ -1,0 +1,84 @@
+/* 🌿 Cozy Neumorphism UI */
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(145deg, #dff5e1, #f4fff6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Main container */
+.container {
+  text-align: center;
+}
+
+/* Title */
+h1 {
+  color: #3a7d44;
+  font-size: 3rem;
+  margin-bottom: 30px;
+}
+
+/* Input fields */
+input {
+  width: 250px;
+  padding: 12px;
+  margin: 10px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+
+  background: #e6f5ea;
+  box-shadow: inset 5px 5px 10px #c8e6cc,
+              inset -5px -5px 10px #ffffff;
+}
+
+/* File input */
+input[type="file"] {
+  padding: 10px;
+}
+
+/* Button */
+button {
+  margin-top: 15px;
+  padding: 12px 25px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+
+  background: #e6f5ea;
+  box-shadow: 5px 5px 10px #c8e6cc,
+              -5px -5px 10px #ffffff;
+
+  font-weight: bold;
+  color: #2e6f3e;
+}
+
+/* Button click effect */
+button:active {
+  box-shadow: inset 5px 5px 10px #c8e6cc,
+              inset -5px -5px 10px #ffffff;
+}
+
+/* Output cards */
+#output div {
+  margin-top: 15px;
+  border-radius: 20px;
+  padding: 15px;
+
+  background: #e6f5ea;
+  box-shadow: 5px 5px 10px #c8e6cc,
+              -5px -5px 10px #ffffff;
+}
+
+/* States */
+.loading {
+  color: #666;
+}
+
+.error {
+  color: red;
+}
