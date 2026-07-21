@@ -22,7 +22,11 @@ async function analyze() {
       body: formData
     });
 
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      throw new Error(data.error || `Server error (${res.status})`);
+    }
 
     const text = data.reply;
 
@@ -42,6 +46,6 @@ async function analyze() {
     `;
   } catch (err) {
     console.error(err);
-    outputDiv.innerText = "❌ Error analyzing";
+    outputDiv.innerText = "❌ " + (err.message || "Error analyzing");
   }
 }

@@ -5,9 +5,24 @@ import { analyzePlant } from "../services/aiService.js";
 
 const router = express.Router();
 const upload = multer({ dest: "server/uploads/" });
+const supportedImageTypes = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp"
+]);
 
 router.post("/", upload.single("image"), async (req, res) => {
   try {
+    if (!req.file) {
+      return res.status(400).json({ error: "Please upload an image" });
+    }
+
+    if (!supportedImageTypes.has(req.file.mimetype)) {
+      return res.status(400).json({
+        error: "Please upload a JPG, PNG, or WEBP image. HEIC images are not supported."
+      });
+    }
+
     const { moisture, temperature } = req.body;
 
     const imageBuffer = fs.readFileSync(req.file.path);
@@ -53,13 +68,17 @@ Temperature: ${temperature}
 
 
 
-    const reply = await analyzePlant(prompt, base64Image);
+    const reply = await analyzePlant(prompt, base64Image, req.file.mimetype);
 
     res.json({ reply });
 
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: "Failed" });
+    res.status(500).json({ error: err.message || "Failed to analyze plant" });
+  } finally {
+    if (req.file?.path && fs.existsSync(req.file.path)) {
+      fs.unlinkSync(req.file.path);
+    }
   }
 });
 

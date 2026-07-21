@@ -6,7 +6,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import analyzeRoute from "./routes/analyze.js";
 
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const app = express();
 
@@ -19,12 +19,14 @@ app.use(cors());
 app.use(express.json());
 
 // 🔥 THIS LINE SERVES YOUR FRONTEND
-app.use(express.static(path.join(__dirname, "../client")));
+app.use(express.static(path.join(__dirname, "..")));
 
 // routes
 app.use("/analyze", analyzeRoute);
 
 // start server
-app.listen(3000, () => {
-  console.log("Server running on port 3000 🚀");
+const port = process.env.PORT || 3000;
+
+app.listen(port, () => {
+  console.log(`Server running on port ${port} 🚀`);
 });

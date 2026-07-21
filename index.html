@@ -20,7 +20,7 @@
     <h1>🌿 Plant Health Analyzer</h1>
 
     <!-- Upload Image -->
-    <input type="file" id="image" />
+    <input type="file" id="image" accept="image/jpeg,image/png,image/webp" />
 
     <!-- Sensor Inputs -->
     <input type="text" id="moisture" placeholder="Soil Moisture %" />
@@ -71,7 +71,11 @@
           body: formData
         });
 
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          throw new Error(data.error || `Server error (${res.status})`);
+        }
 
         if (data.error) {
           outputDiv.innerText = "❌ " + data.error;
@@ -107,7 +111,7 @@
         outputDiv.classList.remove("error", "loading");
 
       } catch (err) {
-        outputDiv.innerText = "❌ Failed to analyze";
+        outputDiv.innerText = "❌ " + (err.message || "Failed to analyze");
         outputDiv.classList.add("error");
         console.error(err);
       }
