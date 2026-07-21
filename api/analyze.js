@@ -8,6 +8,11 @@ export const config = {
 };
 
 const upload = multer();
+const supportedImageTypes = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp"
+]);
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -17,33 +22,46 @@ export default async function handler(req, res) {
   upload.single("image")(req, res, async (err) => {
     try {
       if (err) throw err;
+      if (!req.file) {
+        return res.status(400).json({ error: "Please upload an image" });
+      }
+
+      if (!supportedImageTypes.has(req.file.mimetype)) {
+        return res.status(400).json({
+          error: "Please upload a JPG, PNG, or WEBP image. HEIC images are not supported."
+        });
+      }
 
       const { moisture, temperature } = req.body;
+      const base64Image = req.file.buffer.toString("base64");
 
       const prompt = `
-      Analyze this plant.
+      You are an expert plant health assistant.
 
+      Analyze the plant image and sensor data.
+
+      Respond in this strict format:
+      Health Status:
+      (Explain clearly what condition the plant is in and why)
+
+      Suggested Action:
+      (Give practical steps like watering, sunlight, nutrients)
+
+      Similar Case:
+      (Give a real-life type example of a similar issue and how it was solved)
+
+      Sensor Data:
       Moisture: ${moisture}
       Temperature: ${temperature}
-
-      Give response in format:
-      Health Status:
-      Suggested Action:
-      Similar Case:
       `;
 
-      const result = await analyzePlant(prompt);
+      const reply = await analyzePlant(prompt, base64Image, req.file.mimetype);
 
-      res.status(200).json({
-        health: result.health,
-        action: result.action,
-        caseStudy: result.caseStudy,
-        twinId: Date.now().toString()
-      });
+      res.status(200).json({ reply });
 
     } catch (error) {
       console.error(error);
-      res.status(500).json({ error: "Server error" });
+      res.status(500).json({ error: error.message || "Server error" });
     }
   });
 }

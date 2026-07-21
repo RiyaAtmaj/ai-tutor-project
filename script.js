@@ -17,7 +17,7 @@ async function analyze() {
     formData.append("moisture", moisture);
     formData.append("temperature", temperature);
 
-    const res = await fetch("/analyze", {
+    const res = await fetch("/api/analyze", {
       method: "POST",
       body: formData
     });

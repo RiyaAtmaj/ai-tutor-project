@@ -23,6 +23,7 @@ app.use(express.static(path.join(__dirname, "..")));
 
 // routes
 app.use("/analyze", analyzeRoute);
+app.use("/api/analyze", analyzeRoute);
 
 // start server
 const port = process.env.PORT || 3000;
