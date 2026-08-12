@@ -26,8 +26,24 @@ app.use("/analyze", analyzeRoute);
 app.use("/api/analyze", analyzeRoute);
 
 // start server
-const port = process.env.PORT || 3000;
+const port = Number(process.env.PORT) || 3000;
+const host = process.env.HOST || "127.0.0.1";
 
-app.listen(port, () => {
-  console.log(`Server running on port ${port} 🚀`);
+const server = app.listen(port, host, () => {
+  console.log(`Server running at http://${host}:${port}`);
+});
+
+server.on("error", (error) => {
+  if (error.code === "EADDRINUSE") {
+    console.error(`Port ${port} is already in use. Try PORT=3001 npm start.`);
+    process.exit(1);
+  }
+
+  if (error.code === "EACCES" || error.code === "EPERM") {
+    console.error(`Cannot open ${host}:${port}. Try HOST=127.0.0.1 PORT=3001 npm start.`);
+    process.exit(1);
+  }
+
+  console.error("Server failed to start:", error);
+  process.exit(1);
 });

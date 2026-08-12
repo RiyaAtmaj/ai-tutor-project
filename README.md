@@ -1,6 +1,6 @@
 # 🌱  Plant Health Analysis
 
-An intelligent plant health analysis system powered by Google's Gemini AI. This application analyzes plant images along with environmental sensor data (soil moisture and temperature) to provide AI-driven insights about plant health, suggested actions, and similar past cases.
+An intelligent plant health analysis system powered by Groq, with a local sensor-based fallback when the AI provider is unavailable. This application uses plant images and environmental sensor data (soil moisture and temperature) to provide plant health insights, suggested actions, and similar past cases.
 
 ## 📁 Project Structure
 
@@ -12,7 +12,7 @@ ai-tutor-project/
 │   │   └── analyze.js       # /analyze route for plant analysis
 │   │
 │   ├── services/
-│   │   └── aiService.js     # Gemini AI integration logic
+│   │   └── aiService.js     # AI integration and fallback logic
 │   │
 │   ├── utils/
 │   │   └── fileHelper.js    # Image handling and base64 encoding
@@ -37,7 +37,7 @@ ai-tutor-project/
 ### Prerequisites
 - Node.js (v16 or higher)
 - npm
-- Google Gemini API key
+- Groq API key
 
 ### Installation
 
@@ -54,9 +54,9 @@ ai-tutor-project/
 
 3. **Set up environment variables**
    - Create a `.env` file in the root directory
-   - Add your Gemini API key:
+   - Add your Groq API key:
    ```env
-   GEMINI_API_KEY=your_api_key_here
+   GROQ_API_KEY=your_api_key_here
    PORT=3000
    ```
 
@@ -102,7 +102,7 @@ Analyzes plant health from an image and environmental sensor data.
 ### Backend
 - **Express.js**: Web framework
 - **Multer**: File upload handling
-- **Google GenAI**: AI analysis engine
+- **Groq SDK**: AI analysis engine
 - **CORS**: Cross-origin requests
 
 ### Frontend
@@ -124,7 +124,7 @@ Analyzes plant health from an image and environmental sensor data.
 - `express`: Web framework
 - `cors`: Enable CORS
 - `multer`: Handle file uploads
-- `@google/genai`: Google Gemini API client
+- `groq-sdk`: Groq API client
 
 ## 🔒 Security
 
@@ -137,7 +137,7 @@ Analyzes plant health from an image and environmental sensor data.
 
 ### Code Organization
 
-1. **aiService.js**: Handles all Gemini AI interactions
+1. **aiService.js**: Handles AI interactions and sensor-based fallback responses
 2. **fileHelper.js**: Image processing (reading, base64 encoding, deletion)
 3. **analyze.js**: Express route handler and middleware setup
 4. **server.js**: Main application setup and server initialization
@@ -163,4 +163,4 @@ Pull requests are welcome. For major changes, please open an issue first to disc
 
 ---
 
-**Built with ❤️ using Node.js and Gemini AI**
+**Built with Node.js and Groq**

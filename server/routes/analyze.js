@@ -23,7 +23,7 @@ router.post("/", upload.single("image"), async (req, res) => {
       });
     }
 
-    const { moisture, temperature } = req.body;
+    const { moisture, temperature, cropType = "General plant" } = req.body;
 
     const imageBuffer = fs.readFileSync(req.file.path);
     const base64Image = imageBuffer.toString("base64");
@@ -35,7 +35,7 @@ router.post("/", upload.single("image"), async (req, res) => {
     const prompt = `
 You are an expert plant health assistant.
 
-Analyze the plant image and sensor data.
+Use the sensor data to assess the plant. A plant image was uploaded, but do not claim visual details unless they are provided in text.
 
 Respond in a clear, helpful, student-friendly way.
 
@@ -56,6 +56,7 @@ Also:
 - Do not be robotic
 
 Sensor Data:
+Crop Type: ${cropType}
 Moisture: ${moisture}
 Temperature: ${temperature}
 `;

@@ -32,13 +32,13 @@ export default async function handler(req, res) {
         });
       }
 
-      const { moisture, temperature } = req.body;
+      const { moisture, temperature, cropType = "General plant" } = req.body;
       const base64Image = req.file.buffer.toString("base64");
 
       const prompt = `
       You are an expert plant health assistant.
 
-      Analyze the plant image and sensor data.
+      Use the sensor data to assess the plant. A plant image was uploaded, but do not claim visual details unless they are provided in text.
 
       Respond in this strict format:
       Health Status:
@@ -51,6 +51,7 @@ export default async function handler(req, res) {
       (Give a real-life type example of a similar issue and how it was solved)
 
       Sensor Data:
+      Crop Type: ${cropType}
       Moisture: ${moisture}
       Temperature: ${temperature}
       `;
